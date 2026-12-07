@@ -20,7 +20,8 @@ project-excludes = [
 # this repository's Python project lives in ./infrastructure rather than at the repo root, so these are shifted down a level
 project-includes = [
                     "../infrastructure/src",
-                    "../infrastructure/tests"
+                    "../infrastructure/tests",
+                    "../.config/taskfiles/scripts"
                   ]
 search-path = ["../infrastructure"]
 disable-project-excludes-heuristics = true # with this being enabled by default, pyrefly thinks the src is excluded because it's an editable local install
