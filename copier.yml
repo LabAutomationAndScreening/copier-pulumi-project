@@ -50,6 +50,10 @@ use_windows_in_ci:
     help: Should CI in the instantiated template also use Windows runners?
     default: no
 
+install_helm:
+    type: bool
+    help: Should a pinned Helm be installed, and the chart in deployment/helm/ linted with it?
+    default: no
 
 
 python_version:
