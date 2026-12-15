@@ -17,7 +17,7 @@ template_might_want_to_install_aws_ssm_port_forwarding_plugin: false
 template_might_want_to_use_helm: true
 template_might_want_to_use_python_asyncio: false
 template_might_want_to_use_vcrpy: false
-template_publishes_releases: false
+template_publishes_releases: true
 template_uses_pulumi: true
 template_uses_python: true
 template_uses_typescript: false
