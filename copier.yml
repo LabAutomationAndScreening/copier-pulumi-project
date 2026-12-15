@@ -135,6 +135,11 @@ pulumi_infra_project_name:
     help: What do you want to call the infrastructure pulumi project?
     default: "{{ repo_name }}"
 
+publish_docker_image:
+    type: bool
+    help: Will this repository build a Docker image in CI and release versions of it to ECR?
+    default: no
+
 
 # Questions managed by upstream template
 
@@ -204,6 +209,9 @@ _templates_suffix: .jinja
 
 _exclude:
     - "copier.yml"
+    # copier-base-template writes these two under plain names, so they are gated here rather than in their filenames
+    - "{% if not publish_docker_image %}.github/workflows/extract_project_version.py{% endif %}"
+    - "{% if not publish_docker_image %}.github/workflows/git_tag.py{% endif %}"
 
 # adapted from https://github.com/copier-org/copier-template-extensions#context-hook-extension
 _jinja_extensions:
