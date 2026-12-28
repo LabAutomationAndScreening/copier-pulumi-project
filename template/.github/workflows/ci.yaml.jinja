@@ -126,7 +126,7 @@ jobs:
     uses: ./.github/workflows/pre-commit.yaml
     permissions:
       id-token: write # needed to assume OIDC roles (e.g. for downloading from CodeArtifact)
-      contents: write # needed for mutex
+      contents: read # needed to check out the code
     with:
       python-version: {% endraw %}{{ python_version }}{% raw %}
 
@@ -140,7 +140,7 @@ jobs:
 
     permissions:
       id-token: write # needed to assume OIDC roles (e.g. for downloading from CodeArtifact)
-      contents: write # needed for mutex
+      contents: read # needed to check out the code
       pull-requests: write # needed to potentially post the preview on the PR as a comment
     with:
       AWS_REGION: {% endraw %}{{ aws_region_for_stack }}{% raw %}
@@ -164,7 +164,7 @@ jobs:
     if: needs.check-skip-duplicate.outputs.should-run == 'true'
     permissions:
       id-token: write # needed to assume OIDC roles (e.g. for downloading from CodeArtifact)
-      contents: write # needed for mutex
+      contents: read # needed to check out the code
       pull-requests: write # needed to potentially post the preview on the PR as a comment
     with:
       AWS_REGION: {% endraw %}{{ aws_region_for_stack }}{% raw %}
@@ -187,7 +187,7 @@ jobs:
     if: needs.check-skip-duplicate.outputs.should-run == 'true' && (github.event_name == 'pull_request' || github.event_name == 'merge_group' || github.ref == 'refs/heads/main')
     permissions:
       id-token: write # needed to assume OIDC roles (e.g. for downloading from CodeArtifact)
-      contents: write # needed for mutex
+      contents: read # needed to check out the code
       pull-requests: write # needed to potentially post the preview on the PR as a comment
     with:
       AWS_REGION: {% endraw %}{{ aws_region_for_stack }}{% raw %}
